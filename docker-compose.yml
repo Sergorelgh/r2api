@@ -1,0 +1,26 @@
+services:
+
+  flask:
+    container_name: flask
+    build: .
+    ports:
+      - 5000:5000
+    links:
+      - mssql
+    networks: 
+      - my_networks
+
+  mssql:
+    container_name: mssql
+    image: mcr.microsoft.com/mssql/server:2022-latest    
+    ports:
+      - 1433:1433
+    environment:
+      ACCEPT_EULA: Y
+      SA_PASSWORD: TempPa55wd#
+    networks: 
+      - my_networks
+
+networks:
+  my_networks:
+    driver: bridge
